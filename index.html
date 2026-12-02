@@ -169,6 +169,7 @@ table.om-tbl{border-collapse:collapse;width:100%;font-size:12px;min-width:880px}
 .air-fc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
 .fc-card{background:#f9fafb;border:1px solid var(--border);border-radius:9px;padding:11px 7px;text-align:center}
 .fc-card.clean{background:#f0fdfa;border-color:#99f6e4}
+.fc-card.today{background:#eff6ff;border-color:#93c5fd}
 .fc-d{font-size:13px;font-weight:600}
 .fc-wd{display:block;font-size:10.5px;color:var(--text-sub);font-weight:400;margin-top:1px}
 .fc-bar{height:5px;border-radius:3px;background:#e5e7eb;overflow:hidden;margin:9px 0 7px}
@@ -1175,7 +1176,7 @@ footer{text-align:center;color:var(--text-sub);font-size:11.5px;padding:14px 0 4
   </div>
   <div class="desc">
     来源：<a href="https://www.nmc.cn/publish/precipitation/day4.html" target="_blank">中央气象台 nmc.cn</a>
-    · 24小时累计降水量 · 时次：24/48/72/96/120/144/168 小时（共7档，点击切换）· 抓取于 2026-12-02 10:28:18
+    · 24小时累计降水量 · 时次：24/48/72/96/120/144/168 小时（共7档，点击切换）· 抓取于 2026-12-02 10:32:06
   </div>
   <div class="ctrl-row">
     <div class="ctrl-group">
@@ -1191,7 +1192,7 @@ footer{text-align:center;color:var(--text-sub);font-size:11.5px;padding:14px 0 4
 </div>
 <script>
 (function(){
-  const FRAMES = [{"fffmm": "024", "label": "24小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202010002400.JPG?v=1796162520423"}, {"fffmm": "048", "label": "48小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202010004800.JPG?v=1796162520424"}, {"fffmm": "072", "label": "72小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202010007200.JPG?v=1796162520426"}, {"fffmm": "096", "label": "96小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000009600.jpg?v=1796167804691"}, {"fffmm": "120", "label": "120小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000012000.jpg?v=1796167804688"}, {"fffmm": "144", "label": "144小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000014400.jpg?v=1796167804689"}, {"fffmm": "168", "label": "168小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000016800.jpg?v=1796167804687"}];
+  const FRAMES = [{"fffmm": "024", "label": "24小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202070002400.JPG?v=1796178601897"}, {"fffmm": "048", "label": "48小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202010004800.JPG?v=1796162520424"}, {"fffmm": "072", "label": "72小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202010007200.JPG?v=1796162520426"}, {"fffmm": "096", "label": "96小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000009600.jpg?v=1796167804691"}, {"fffmm": "120", "label": "120小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000012000.jpg?v=1796167804688"}, {"fffmm": "144", "label": "144小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000014400.jpg?v=1796167804689"}, {"fffmm": "168", "label": "168小时", "url": "https://image.nmc.cn/product/2026/12/02/STFC/medium/SEVP_NMC_STFC_SFER_ER24_ACHN_L88_P9_20261202000016800.jpg?v=1796167804687"}];
   const img = document.getElementById('precImg');
   const hint = document.getElementById('precHint');
   const timeWrap = document.getElementById('precTimeTabs');
@@ -1255,8 +1256,15 @@ footer{text-align:center;color:var(--text-sub);font-size:11.5px;padding:14px 0 4
   <div class="air-stat" id="airStat"></div>
   <div id="airTrend" class="air-chart"></div>
 
-  <div class="air-fc-head">未来 6 天预报 <span class="fc-src">来源：四川省生态环境厅（省级城市预报接口）</span></div>
+  <div class="air-fc-head">未来 7 天预报 <span class="fc-src">来源：四川省生态环境厅（省级城市预报接口）</span></div>
   <div class="air-fc-grid">
+        <div class="fc-card today">
+          <div class="fc-d">12/02<span class="fc-wd">今日</span></div>
+          <div class="fc-bar"><div class="fc-fill" style="background:#f97316"></div></div>
+          <div class="fc-num">128</div>
+          <div class="fc-lv" style="color:#f97316">轻度污染</div>
+          <div class="fc-pm">实时 10时 · PM2.5</div>
+        </div>
         <div class="fc-card">
           <div class="fc-d">12/03<span class="fc-wd"></span></div>
           <div class="fc-bar"><div class="fc-fill" style="background:linear-gradient(90deg,#f97316,#ef4444)"></div></div>
